@@ -1,17 +1,27 @@
 import { useState } from 'react';
-import { NavLink } from 'react-router-dom';
-
-const links = [
-  { to: '/', label: 'Home', icon: '🏠' },
-  { to: '/admin', label: 'Admin Portal', icon: '🏛️' },
-  { to: '/sme', label: 'SME Dashboard', icon: '🎨' },
-  { to: '/residents', label: 'Residents', icon: '👥' },
-  { to: '/products', label: 'Products', icon: '📦' },
-  { to: '/leaderboard', label: 'Leaderboard', icon: '🏆' },
-];
+import { NavLink, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    logout();
+    navigate('/login');
+  };
+
+  if (!user) return null; // Don't show navbar if not logged in
+
+  const links = [
+    { to: '/', label: 'Home', icon: '🏠', roles: ['admin', 'sme', 'resident'] },
+    { to: '/admin', label: 'Admin Portal', icon: '🏛️', roles: ['admin'] },
+    { to: '/sme', label: 'SME Dashboard', icon: '🎨', roles: ['admin', 'sme'] },
+    { to: '/residents', label: 'Residents', icon: '👥', roles: ['admin'] }, // optional: only admin creates residents
+    { to: '/products', label: 'Products', icon: '📦', roles: ['admin', 'sme', 'resident'] },
+    { to: '/leaderboard', label: 'Leaderboard', icon: '🏆', roles: ['admin', 'sme', 'resident'] },
+  ].filter(link => link.roles.includes(user.role));
 
   return (
     <nav className="sticky top-0 z-50 backdrop-blur-xl border-b transition-all duration-300"
@@ -49,6 +59,23 @@ export default function Navbar() {
                 <span>{link.label}</span>
               </NavLink>
             ))}
+          </div>
+
+          {/* User Profile & Logout (Desktop) */}
+          <div className="hidden md:flex items-center gap-4">
+            <div className="flex flex-col items-end">
+              <span className="text-sm font-bold text-white leading-tight">{user.username}</span>
+              <span className="text-xs font-medium uppercase tracking-wider" style={{ color: 'var(--primary-light)' }}>
+                {user.role}
+              </span>
+            </div>
+            <button
+              onClick={handleLogout}
+              className="px-3 py-1.5 rounded-lg text-sm font-medium transition-all hover:bg-white/10"
+              style={{ color: 'var(--text-secondary)' }}
+            >
+              Sign out 🚪
+            </button>
           </div>
 
           {/* Mobile Menu Button */}
@@ -92,6 +119,20 @@ export default function Navbar() {
               <span>{link.label}</span>
             </NavLink>
           ))}
+          <div className="px-4 py-3 mt-2 border-t" style={{ borderColor: 'var(--glass-border)' }}>
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm font-bold text-white">{user.username}</p>
+                <p className="text-xs uppercase" style={{ color: 'var(--primary-light)' }}>{user.role}</p>
+              </div>
+              <button
+                onClick={handleLogout}
+                className="px-3 py-1.5 rounded-lg text-sm bg-red-500/20 text-red-400 font-medium"
+              >
+                Sign out
+              </button>
+            </div>
+          </div>
         </div>
       )}
     </nav>

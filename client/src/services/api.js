@@ -5,6 +5,15 @@ const API = axios.create({
   headers: { 'Content-Type': 'application/json' },
 });
 
+// Attach JWT token to every request if available
+API.interceptors.request.use((config) => {
+  const token = localStorage.getItem('cc_token');
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
+
 // --- Areas ---
 export const getAreas = () => API.get('/areas');
 export const createArea = (data) => API.post('/areas', data);

@@ -2,8 +2,10 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const sequelize = require('./config/database');
+const { requireAuth, requireRole } = require('./middleware/auth');
 
 // Import routes
+const authRouter = require('./routes/auth');
 const areasRouter = require('./routes/areas');
 const smesRouter = require('./routes/smes');
 const productsRouter = require('./routes/products');
@@ -25,18 +27,53 @@ app.use((req, res, next) => {
   next();
 });
 
-// Routes
-app.use('/api/areas', areasRouter);
-app.use('/api/smes', smesRouter);
-app.use('/api/products', productsRouter);
-app.use('/api/residents', residentsRouter);
-app.use('/api/votes', votesRouter);
-app.use('/api/leaderboard', leaderboardRouter);
+// --- Public routes ---
+app.use('/api/auth', authRouter);
 
-// Health check
+// Health check (public)
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
 });
+
+// --- Protected routes ---
+
+// Areas — read is public, write is admin only
+app.use('/api/areas', (req, res, next) => {
+  if (req.method === 'GET') return next();
+  requireAuth(req, res, () => requireRole('admin')(req, res, next));
+});
+app.use('/api/areas', areasRouter);
+
+// SMEs — read is public, write is admin only
+app.use('/api/smes', (req, res, next) => {
+  if (req.method === 'GET') return next();
+  requireAuth(req, res, () => requireRole('admin')(req, res, next));
+});
+app.use('/api/smes', smesRouter);
+
+// Products — read is public, write is admin or sme
+app.use('/api/products', (req, res, next) => {
+  if (req.method === 'GET') return next();
+  requireAuth(req, res, () => requireRole('admin', 'sme')(req, res, next));
+});
+app.use('/api/products', productsRouter);
+
+// Residents — read is public, write is admin
+app.use('/api/residents', (req, res, next) => {
+  if (req.method === 'GET') return next();
+  requireAuth(req, res, () => requireRole('admin')(req, res, next));
+});
+app.use('/api/residents', residentsRouter);
+
+// Votes — read is public, write requires any auth (resident or admin)
+app.use('/api/votes', (req, res, next) => {
+  if (req.method === 'GET') return next();
+  requireAuth(req, res, () => requireRole('admin', 'resident')(req, res, next));
+});
+app.use('/api/votes', votesRouter);
+
+// Leaderboard — fully public (read-only)
+app.use('/api/leaderboard', leaderboardRouter);
 
 // Global error handler
 app.use((err, req, res, next) => {
