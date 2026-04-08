@@ -16,6 +16,7 @@ export default function Leaderboard() {
       const res = await getLeaderboard();
       setLeaderboard(res.data.data);
     } catch (err) {
+      console.error(err);
       setToast({ message: 'Failed to load leaderboard', type: 'error' });
     } finally {
       setLoading(false);

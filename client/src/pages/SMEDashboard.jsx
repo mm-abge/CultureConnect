@@ -27,6 +27,7 @@ export default function SMEDashboard() {
       setSmes(smesRes.data.data);
       setProducts(productsRes.data.data);
     } catch (err) {
+      console.error(err);
       setToast({ message: 'Failed to load data', type: 'error' });
     } finally {
       setLoading(false);
@@ -96,11 +97,12 @@ export default function SMEDashboard() {
       setToast({ message: 'Product deleted', type: 'success' });
       fetchData();
     } catch (err) {
+      console.error(err);
       setToast({ message: 'Failed to delete', type: 'error' });
     }
   };
 
-  const inputClass = (field) =>
+  const inputClass = () =>
     `w-full px-4 py-3 rounded-xl border text-white placeholder-gray-400 focus:outline-none focus:ring-2 transition-all`
 
   if (loading) return <div className="flex items-center justify-center min-h-[60vh]"><div className="text-xl animate-pulse" style={{ color: 'var(--text-secondary)' }}>Loading...</div></div>;

@@ -1,0 +1,61 @@
+npm warn Unknown env config "min-release-age". This will stop working in the next major version of npm.
+
+> client@0.0.0 lint
+> eslint .
+
+
+D:\New folder\CultureConnect\client\src\components\Toast.jsx
+  1:10  error  'useState' is defined but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+D:\New folder\CultureConnect\client\src\context\AuthContext.jsx
+  18:11  error    Error: Cannot access variable before it is declared
+
+`logout` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+  16 |         // Check if token is expired
+  17 |         if (payload.exp * 1000 < Date.now()) {
+> 18 |           logout();
+     |           ^^^^^^ `logout` accessed before it is declared
+  19 |         } else {
+  20 |           setUser(payload);
+  21 |         }
+
+  36 |   }
+  37 |
+> 38 |   function logout() {
+     |   ^^^^^^^^^^^^^^^^^^^
+> 39 |     localStorage.removeItem('cc_token');
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 40 |     setToken(null);
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 41 |     setUser(null);
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 42 |   }
+     | ^^^^ `logout` is declared here
+  43 |
+  44 |   return (
+  45 |     <AuthContext.Provider value={{ user, token, login, logout, loading }}>  react-hooks/immutability
+  27:6   warning  React Hook useEffect has a missing dependency: 'token'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     react-hooks/exhaustive-deps
+  51:17  error    Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               react-refresh/only-export-components
+
+D:\New folder\CultureConnect\client\src\pages\AdminPortal.jsx
+  20:14  error  'err' is defined but never used  no-unused-vars
+  51:14  error  'err' is defined but never used  no-unused-vars
+
+D:\New folder\CultureConnect\client\src\pages\Leaderboard.jsx
+  18:14  error  'err' is defined but never used  no-unused-vars
+
+D:\New folder\CultureConnect\client\src\pages\Products.jsx
+  35:14  error  'err' is defined but never used  no-unused-vars
+
+D:\New folder\CultureConnect\client\src\pages\Residents.jsx
+  30:14  error  'err' is defined but never used  no-unused-vars
+  66:14  error  'err' is defined but never used  no-unused-vars
+
+D:\New folder\CultureConnect\client\src\pages\SMEDashboard.jsx
+   29:14  error  'err' is defined but never used    no-unused-vars
+   98:14  error  'err' is defined but never used    no-unused-vars
+  103:23  error  'field' is defined but never used  no-unused-vars
+
+Γ£û 13 problems (12 errors, 1 warning)
+

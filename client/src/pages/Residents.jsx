@@ -28,6 +28,7 @@ export default function Residents() {
       setResidents(residentsRes.data.data);
       setProducts(productsRes.data.data);
     } catch (err) {
+      console.error(err);
       setToast({ message: 'Failed to load data', type: 'error' });
     } finally {
       setLoading(false);
@@ -64,6 +65,7 @@ export default function Residents() {
       const res = await getVotesByResident(resident.id);
       setResidentVotes(res.data.data);
     } catch (err) {
+      console.error(err);
       setResidentVotes([]);
     }
     setActiveTab('vote');

@@ -33,6 +33,7 @@ export default function Products() {
       const res = await getProducts(params);
       setProducts(res.data.data);
     } catch (err) {
+      console.error(err);
       setToast({ message: 'Failed to load products', type: 'error' });
     } finally {
       setLoading(false);

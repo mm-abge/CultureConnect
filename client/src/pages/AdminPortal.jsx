@@ -18,6 +18,7 @@ export default function AdminPortal() {
       setAreas(areasRes.data.data);
       setResidents(residentsRes.data.data);
     } catch (err) {
+      console.error(err);
       setToast({ message: 'Failed to load data', type: 'error' });
     } finally {
       setLoading(false);
@@ -49,6 +50,7 @@ export default function AdminPortal() {
       setToast({ message: 'Area deleted', type: 'success' });
       fetchData();
     } catch (err) {
+      console.error(err);
       setToast({ message: 'Failed to delete area', type: 'error' });
     }
   };
